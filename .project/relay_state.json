@@ -1,0 +1,5 @@
+{
+  "_comment": "relay_local.py 每次成功推送後自己寫的。閘門拿它跟 origin/main 比，看公司端落後幾個 commit。這是本機記錄，不是跟 relay 對帳的結果。",
+  "main_sha": "11662526d4eb69caa6facf349a860a5548956226",
+  "pushed_at": "2026-12-01T15:23:30+08:00"
+}
