@@ -1,0 +1,20 @@
+// S13：功能模組開關的路由層攔截（D28）。跑在auth.global.ts之後（檔名字母序a<f，
+// Nuxt照字母序跑全域middleware），所以能進到這裡的都已經是登入使用者。
+// 對照表（舊網址＋V2 網址）與停用導向在 utils/featureRoutes.ts。
+import { disabledTarget, moduleForRoute } from '~/utils/featureRoutes'
+
+export default defineNuxtRouteMiddleware(async (to) => {
+  if (to.path === '/login') return            // 登入頁還沒有登入狀態，讀了只會 401
+  // C5（2.083.2）：不歸開關管的頁也先把開關讀好（只讀一次、有快取），選單第一次畫出來就是對的——
+  // 原本這類頁在畫面掛上後才讀，停用的頁會在選單閃一下才消失。
+  const { isEnabled, ensureLoaded } = useFeatureFlags()
+  await ensureLoaded()
+
+  const moduleKey = moduleForRoute(to.path, to.query as any)
+  if (!moduleKey) return
+
+  if (!isEnabled(moduleKey)) {
+    const { isAdmin } = useAuth()
+    return navigateTo(disabledTarget(moduleKey, isAdmin.value, isEnabled('dashboard')))
+  }
+})
