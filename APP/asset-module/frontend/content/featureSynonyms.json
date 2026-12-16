@@ -1,0 +1,31 @@
+{
+  "_說明": "功能搜尋同義詞（U103）。每一組是『說法不同、要找同一件事』：使用者打其中任何一個詞，就同時用整組的詞去比對功能的名稱與關鍵字。只做完全相同的詞展開（不做模糊比對）。加詞只要改這個檔，不用改程式；詞要中性，不放主機名、IP、帳號。測試：tests/featureIndex.spec.ts。",
+  "groups": [
+    ["密碼", "password", "passwd", "帳密", "口令"],
+    ["到期", "過期", "expire", "expiry", "期限", "快到期"],
+    ["匯入", "import", "上傳", "upload", "載入"],
+    ["靜默", "靜音", "安靜時段", "quiet", "mute", "盤中靜默"],
+    ["合規", "compliance", "稽核", "audit", "檢核"],
+    ["主機", "host", "server", "伺服器", "機器"],
+    ["告警", "警報", "alert", "alarm"],
+    ["備份", "backup", "還原", "restore", "復原"],
+    ["磁碟", "硬碟", "disk", "儲存空間"],
+    ["漏洞", "弱點", "vulnerability", "cve", "修補"],
+    ["憑證", "cert", "certificate", "ssl", "tls"],
+    ["月報", "monthly", "月報表"],
+    ["效能", "performance", "nmon"],
+    ["通知", "notify", "notification", "寄信", "mail", "email", "信件"],
+    ["納管", "onboard", "onboarding", "接管"],
+    ["下線", "退役", "報廢", "decommission", "retire"],
+    ["重複", "duplicate", "dup", "去重"],
+    ["存活", "ping", "alive", "活著"],
+    ["手冊", "說明", "教學", "manual", "help", "怎麼用"],
+    ["vmware", "vcenter", "vsphere", "esxi", "虛擬機"],
+    ["機櫃", "rack", "機架"],
+    ["網段", "subnet", "cidr", "子網路"],
+    ["聯絡人", "負責人", "窗口", "聯絡"],
+    ["隱藏", "藏起來", "頁面開關", "選單開關"],
+    ["權限", "role", "角色", "存取"],
+    ["軟體", "software", "套件", "package"]
+  ]
+}
