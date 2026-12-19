@@ -1,0 +1,29 @@
+{
+  "_說明": "W-U131-FIX／FIX2（天條，2026-12-18）：登記上寫明是 VMware 管理設備（ESXi／vCenter／VCSA…）就不納管、不建帳號、不連線——即使作業系統欄寫 Windows／Linux。onboard_eligibility.vmware_identity_hit 讀這份（全站 VMware 共用判定 is_vmware_platform／judge_for_asset 經過它，每個連線入口都經過），沒有放行開關。已納管（我們曾經納管並收集成功）的主機字樣當作沒命中、維持改前行為（見 onboard_eligibility.vmware_identity_effective）。",
+  "_比對": "每格先做 NFKC（全形轉半形）、小寫、空白收成一個。rules 一條一條照順序比，第一個命中就回「哪個欄位、哪個字、欄位原值」。match：contains＝含字樣就算；hostname_contains＝主機名先取短名（第一個點之前）再看含不含；hostname_numbered＝主機名短名是「字樣開頭、可有一個 - 或 _、接著數字」（esxi01、esxi169-101、esxi-07 算；esxi-bak01、esxi-syslog、bak-esxi01 不算）；device_name＝自由文字欄（用途、資產名稱）整格就是設備名稱才算（可帶 device_name.prefixes 的短前綴、suffixes 的設備字尾與版本號），句子裡提到（含 mention_markers 任一個字）不算，兩邊都不像的灰色寫法一律算。device_name.max_len＝自由文字欄超過這個長度（正規化後的字數）就不判「整格是不是設備名稱」，改成保守判定：含設備字樣就算，除非有提及字樣；程式會把它夾在 64～1024 之間（W-U131-FIX3）。",
+  "_只能更嚴": "程式內有一份一樣的最低限度（onboard_eligibility._VMWARE_ID_BUILTIN）。這份的 rules、prefixes、suffixes 是加在最低限度上面（只能加）；mention_markers 只取跟最低限度都有的（只能少——提及字樣越多擋越少）。這份檔讀不到或格式錯：只用最低限度繼續判（照樣擋），錯誤日誌記一次，verify_numbers 出 ❌。改完重啟 webit3-api 生效。",
+  "_不放的字": "不放裸的「vmware」：跑在 VMware 上的一般客體 VM 機型就是「VMware Virtual Platform」「VMware7,1」，作業系統欄常是 VMware 的客體類型字串。不看 vi_sdk_server（每台 VM 都記著受哪台 vCenter 管）。「vc」「vm」這類太短的縮寫不放。vsphere 只看作業系統、CIA 作業系統、機型三欄（範本名稱「Template_Windows2019_vSphere7.0」、用途「OCP on vSphere」不擋）。",
+  "fields": {
+    "os": "作業系統",
+    "os_cia": "作業系統（CIA）",
+    "asset_purpose": "用途",
+    "asset_name": "資產名稱",
+    "device_model": "機型",
+    "hostname": "主機名"
+  },
+  "rules": [
+    {"match": "contains", "fields": ["os", "os_cia", "device_model"],
+     "words": ["vcenter", "vcsa", "vsphere", "esxi", "vmware esx", "vrops", "vrealize", "nsx manager", "nsx-t manager"]},
+    {"match": "hostname_contains", "fields": ["hostname"], "words": ["vcenter", "vcsa", "vrops"]},
+    {"match": "hostname_numbered", "fields": ["hostname"], "words": ["esxi"]},
+    {"match": "device_name", "fields": ["asset_purpose", "asset_name"],
+     "words": ["vcenter", "vcsa", "vrops", "esxi", "vrealize", "vmware esx", "nsx manager", "nsx-t manager"]}
+  ],
+  "device_name": {
+    "prefixes": ["vmware", "舊", "新", "備援", "主", "備"],
+    "suffixes": ["server", "appliance", "host", "client", "operations", "manager", "主機", "伺服器", "平台", "管理平台", "管理"],
+    "mention_markers": ["報表", "報告", "設定", "備份", "管理的", "受", "代理", "收集", "監控", "範本", "樣板", "環境",
+                        "report", "backup", "agent", "proxy", "template", "collector", "monitor", "plugin", "外掛"],
+    "max_len": 256
+  }
+}
