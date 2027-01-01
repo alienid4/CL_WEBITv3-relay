@@ -1,0 +1,5 @@
+{
+  "expired": { "status": "expired" },
+  "d30": { "within": "30" },
+  "none": { "status": "none" }
+}
