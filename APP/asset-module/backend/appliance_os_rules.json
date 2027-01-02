@@ -1,0 +1,14 @@
+{
+  "_說明": "W-U136（2026-12-18）：作業系統欄只寫虛擬平台的泛稱客體類型（Other…Linux、Other (64-bit)、FreeBSD…）或只寫「Linux／Linux 2022」、客製／appliance 字樣的位址＝疑似設備・待確認：任何入口都不登入、不建帳號、不佈金鑰、不納管（appliance_suspect 讀這份；onboard_eligibility 的 login_targets／platform_refusal／vmware_connect_refusal 經過它）。沒有放行開關。同一個位址任一筆現役登記命中、而且沒有已納管證據（沿用 U131 onboard_eligibility.IdentityExemptIndex）就算；已納管的照常收集。判定只在讀取時算，不改寫任何登記。",
+  "_比對": "每格先做 NFKC（全形轉半形）、小寫、空白收成一個，只看 fields 列的欄（os、os_cia）。rules 照順序比，第一個命中就回。match：other_linux＝以 prefix 開頭而且含 contains（Other 2.6.x Linux (64-bit)）；exact＝整格等於字樣；contains＝含字樣；bare_word＝整格是字樣、後面只跟數字／空白／點／位元標示（Linux、Linux 2022、Linux 11、Linux (64-bit)）。全部是字串比對，不用正規式。",
+  "_只能更嚴": "程式內有一份一樣的最低限度（appliance_suspect._BUILTIN）。這份的 fields、rules 加在最低限度上面（只能加）。這份檔讀不到或格式錯：只用最低限度繼續判（照樣擋），錯誤日誌記一次，verify_numbers 出 ❌。改完重啟 webit3-api 生效。",
+  "_不算": "有發行版名稱的不算泛稱：Red Hat Enterprise Linux 8、Oracle Linux 8、Rocky Linux 9、SUSE Linux Enterprise 12、Ubuntu、Debian GNU/Linux 11（tests/asset_module/test_u136_appliance_suspect.py 釘住反例）。",
+  "fields": ["os", "os_cia"],
+  "rules": [
+    {"match": "other_linux", "prefix": "other", "contains": "linux"},
+    {"match": "exact", "words": ["other", "other (64-bit)", "other (32-bit)"]},
+    {"match": "contains", "words": ["other unix", "freebsd", "openbsd", "netbsd", "linux (other)", "generic linux",
+                                     "客製", "custom", "appliance"]},
+    {"match": "bare_word", "words": ["linux"]}
+  ]
+}

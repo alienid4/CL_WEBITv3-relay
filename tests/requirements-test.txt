@@ -1,0 +1,8 @@
+# 跑全套測試需要、但不在 APP/asset-module/backend/requirements.txt 的套件。
+# 少裝其中任何一個，相關測試會「略過」而不是失敗（整套仍然全綠）。
+# 安裝：先裝 backend 的 requirements.txt，再 pip install -r tests/requirements-test.txt
+# 下限取自 2026-12-24 共用測試環境。
+pytest>=9.1
+pytest-xdist>=3.9
+pyyaml>=6.0
+requests>=2.34

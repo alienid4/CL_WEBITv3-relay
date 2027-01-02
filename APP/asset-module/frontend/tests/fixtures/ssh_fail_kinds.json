@@ -1,0 +1,22 @@
+{
+  "_說明": "U121：收集失敗訊息 → 分類。後端 device_reach.fail_kind 與前端 utils/deviceReach.ts failKind 都用這一份釘住（一把尺）。訊息取自 onboard_engine._ssh_error_text 與各收集路由實際會回的字樣；位址一律 10.99.x。",
+  "cases": [
+    ["ssh: connect to host 10.99.0.5 port 22: Connection timed out", "timeout"],
+    ["連不上：ssh: connect to host 10.99.0.5 port 22: Connection timed out", "timeout"],
+    ["（舊版 SSH）ssh: connect to host 10.99.0.5 port 22: Connection timed out", "timeout"],
+    ["ssh: connect to host 10.99.0.5 port 22: Connection refused", "refused"],
+    ["ssh: connect to host 10.99.0.5 port 22: No route to host", "unreach"],
+    ["ssh: Could not resolve hostname sw-demo-01", "dns"],
+    ["Permission denied（帳號或密碼不對，或該帳號不允許 SSH 登入）｜原始錯誤：AuthenticationException: Authentication failed.｜對方 SSH=SSH-2.0-OpenSSH_8.1，對方接受的認證方法=password，kex=curve25519-sha256，cipher=aes256-ctr", "auth"],
+    ["認證失敗：No supported authentication methods available（對方只接受：publickey）", "auth"],
+    ["Host key verification failed：10.99.0.5 的主機金鑰跟 known_hosts 記錄的不同（可能重灌過，也可能是中間人）", "hostkey"],
+    ["SSH 連線失敗：主機金鑰類型談不攏——10.99.0.5 只提供舊式主機金鑰（多半是 ssh-dss，設備韌體太舊），這台收集端的 SSH 函式庫已不支援｜原始錯誤：IncompatiblePeer: x", "cipher"],
+    ["SSH 連線失敗：金鑰交換/加密演算法不相容（Incompatible ssh peer）——老設備常見，需啟用 legacy 演算法", "cipher"],
+    ["\n[!] 超過 70 秒沒有完成，已強制中止。常見原因：登入帳號的 sudo 需要密碼", "cmd_timeout"],
+    ["舊版 SSH 收集逾時：超過 300 秒沒有結果，已中止（連線曾建立與否不明；不是網路防火牆的連線逾時）", "cmd_timeout"],
+    ["\n[!] SSH 連線中斷：timeout: timed out", "other"],
+    ["必要查詢指令全部失敗（switchshow=1、nsshow=1），保留上次結果", "other"],
+    ["SSH 連線失敗：這台收集端的 paramiko 沒裝好（ImportError: x）", "other"],
+    ["", "other"]
+  ]
+}
